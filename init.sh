@@ -28,3 +28,5 @@ if [ -z "$(git config user.email)" ]; then
         exit 1
     fi
 fi
+
+alias a='./update.sh'
