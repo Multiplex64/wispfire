@@ -9,6 +9,7 @@ var active_task_id: int = -1
 var is_busy: bool = false
 var can_pull: bool = false
 
+
 # Lightweight container to hold command results and emit an awaitable signal
 class GitTask extends RefCounted:
 	signal completed(result: GitTask)
@@ -22,6 +23,7 @@ class GitTask extends RefCounted:
 		exit_code = code
 		output = text
 		completed.emit(self)
+
 
 func _enter_tree() -> void:
 	toolbar_button = Button.new()
@@ -145,6 +147,7 @@ func _git_pull() -> void:
 	_timer.start()
 	toolbar_button.disabled = false
 	is_busy = false
+
 
 func _on_button_pressed() -> void:
 	if can_pull:
